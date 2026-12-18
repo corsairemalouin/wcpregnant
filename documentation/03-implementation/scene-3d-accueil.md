@@ -51,9 +51,25 @@ Chaque morceau est étanche (`WT=ok NM=0`) et reçoit un matériau (`mat`) disti
 > lu à cette échelle) ; **l'application est symbolisée** par le marqueur lumineux au-dessus de la
 > porte ouverte et par l'embrasure éclairée qu'elle « ouvre ».
 
+## Format smartphone (bannière recadrée)
+
+Le rendu Sculta brut est **carré** (1024×1024) avec de grandes marges studio ; sur téléphone en
+portrait, la scène y devenir une fine bande illisible. Le PNG livré est donc **recadré** en bannière
+horizontale (~2,7:1) autour de la zone de contenu via
+`WcPregnantApp/scripts/crop-hero.ps1` (bbox des pixels différents du fond, marges ignorées en haut/
+bas/gauche/droite pour exclure le label de vue gravé par Sculta) :
+
+```powershell
+powershell -File WcPregnantApp/scripts/crop-hero.ps1 -Src rendu-carre.png -Dst hero-scene.png
+```
+
+La page d'accueil affiche cette bannière en `width: 100%` : sur smartphone elle occupe toute la
+largeur avec une hauteur réduite, donc **lisible** ; un media query `≤ 480 px` resserre paddings,
+polices et rend les champs pleine largeur.
+
 ## Assets livrés
 
-- `WcPregnantApp/public/hero-scene.png` — rendu hero (vue `back`, face visible, **1024 px**) affiché sur la page d'accueil.
+- `WcPregnantApp/public/hero-scene.png` — bannière hero **recadrée** (vue `back`, ~909×341) affichée sur la page d'accueil.
 - `WcPregnantApp/public/hero-scene.glb` — modèle 3D statique (glTF 2.0), réutilisable (visualiseur, impression 3D).
 - `WcPregnantApp/public/hero-scene.sculta` — script source (reproductibilité / itération).
 

@@ -110,7 +110,7 @@
 
 /* Bandeau hero : scène 3D statique générée par Sculta (page d'accueil). */
 .hero-scene {
-  max-width: 520px;
+  max-width: 640px;
   margin: 16px auto;
   text-align: center;
 }
@@ -137,5 +137,32 @@
 
   .hero-scene {
     max-width: 100%;
+  }
+}
+
+/* Format smartphone : bannière hero pleine largeur, cibles tactiles confortables. */
+@media (max-width: 480px) {
+  .home-container {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .hero-caption {
+    font-size: 13px;
+  }
+
+  .toolbar {
+    padding: 10px;
+  }
+
+  .toolbar input {
+    width: 100%;
+  }
+
+  .login-card {
+    padding: 16px;
   }
 }
