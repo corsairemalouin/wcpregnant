@@ -87,7 +87,9 @@ class ToiletteServiceImplTest {
     @Test
     void getNearestToilets_withPosition_shouldReturnFilteredSortedList() {
         List<ToiletDAO> repoResult = TestsUtils.buildBddContent(currentPosition);
-        doReturn(repoResult).when(repository).findAll();
+        doReturn(repoResult).when(repository).findByPositionLatitudeBetweenAndPositionLongitudeBetween(
+                org.mockito.ArgumentMatchers.anyDouble(), org.mockito.ArgumentMatchers.anyDouble(),
+                org.mockito.ArgumentMatchers.anyDouble(), org.mockito.ArgumentMatchers.anyDouble());
 
         List<Toilet> result = service.getNearestToilets(currentPosition);
         log.info("la liste resultante est :\n{}", result);

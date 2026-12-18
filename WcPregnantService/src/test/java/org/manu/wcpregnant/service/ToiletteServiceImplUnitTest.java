@@ -189,7 +189,9 @@ class ToiletteServiceImplUnitTest {
     @Test
     void getNearestToilets_withResults_shouldFilterSortAndLimit() {
         List<ToiletDAO> repoResult = TestsUtils.buildBddContent(currentPosition);
-        doReturn(repoResult).when(repository).findAll();
+        doReturn(repoResult).when(repository).findByPositionLatitudeBetweenAndPositionLongitudeBetween(
+                org.mockito.ArgumentMatchers.anyDouble(), org.mockito.ArgumentMatchers.anyDouble(),
+                org.mockito.ArgumentMatchers.anyDouble(), org.mockito.ArgumentMatchers.anyDouble());
 
         doAnswer(invocation -> {
             ToiletDAO dao = invocation.getArgument(0);
@@ -224,7 +226,9 @@ class ToiletteServiceImplUnitTest {
 
     @Test
     void getNearestToilets_whenNoToilets_shouldReturnEmpty() {
-        doReturn(List.of()).when(repository).findAll();
+        doReturn(List.of()).when(repository).findByPositionLatitudeBetweenAndPositionLongitudeBetween(
+                org.mockito.ArgumentMatchers.anyDouble(), org.mockito.ArgumentMatchers.anyDouble(),
+                org.mockito.ArgumentMatchers.anyDouble(), org.mockito.ArgumentMatchers.anyDouble());
         doReturn(10000.0).when(config).getMaxDistance();
         doReturn(5).when(config).getMaxResult();
 
@@ -236,7 +240,9 @@ class ToiletteServiceImplUnitTest {
     @Test
     void getNearestToilets_whenMaxDistanceIsZero_shouldReturnEmpty() {
         List<ToiletDAO> repoResult = TestsUtils.buildBddContent(currentPosition);
-        doReturn(repoResult).when(repository).findAll();
+        doReturn(repoResult).when(repository).findByPositionLatitudeBetweenAndPositionLongitudeBetween(
+                org.mockito.ArgumentMatchers.anyDouble(), org.mockito.ArgumentMatchers.anyDouble(),
+                org.mockito.ArgumentMatchers.anyDouble(), org.mockito.ArgumentMatchers.anyDouble());
 
         doAnswer(invocation -> {
             ToiletDAO dao = invocation.getArgument(0);
@@ -263,7 +269,9 @@ class ToiletteServiceImplUnitTest {
 
     @Test
     void getNearestToilets_whenRepositoryThrows_shouldPropagate() {
-        doThrow(new RuntimeException("DB error")).when(repository).findAll();
+        doThrow(new RuntimeException("DB error")).when(repository).findByPositionLatitudeBetweenAndPositionLongitudeBetween(
+                org.mockito.ArgumentMatchers.anyDouble(), org.mockito.ArgumentMatchers.anyDouble(),
+                org.mockito.ArgumentMatchers.anyDouble(), org.mockito.ArgumentMatchers.anyDouble());
 
         assertThrows(RuntimeException.class, () -> service.getNearestToilets(currentPosition));
     }

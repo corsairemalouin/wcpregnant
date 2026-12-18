@@ -56,6 +56,12 @@ public class ToiletteServiceImpl implements ToiletteService {
     private final ToiletConverter toiletteMapper;
     private final DistanceCalculator distanceCalculator;
 
+    /** Nombre de mètres par degré de latitude (approximation sphérique). */
+    private static final double METERS_PER_DEGREE_LATITUDE = 111_320.0;
+
+    /** Marge d'élargissement de la boîte englobante pour ne jamais exclure un voisin réel. */
+    private static final double BBOX_MARGIN = 1.05;
+
     // ========================================================================
     // Opérations CRUD (ToiletteCrudService)
     // ========================================================================
@@ -187,7 +193,13 @@ public class ToiletteServiceImpl implements ToiletteService {
     public List<Toilet> getNearestToilets(GeoPosition currentPosition) {
         Objects.requireNonNull(currentPosition, "currentPosition must not be null");
         log.debug("Searching nearest toilets for position: {}", currentPosition);
-        return toiletteRepository.findAll().stream()
+        BoundingBox box = boundingBox(currentPosition, config.getMaxDistance());
+        log.debug("Proximity pre-filter box: {}", box);
+        return toiletteRepository
+                .findByPositionLatitudeBetweenAndPositionLongitudeBetween(
+                        box.minLatitude(), box.maxLatitude(),
+                        box.minLongitude(), box.maxLongitude())
+                .stream()
                 .map(toiletteMapper::daoToBo)
                 .map(toilet -> enrichWithDistance(toilet, currentPosition))
                 .filter(toilet -> toilet.getDistance() != null && toilet.getDistance() < config.getMaxDistance())
@@ -219,5 +231,54 @@ public class ToiletteServiceImpl implements ToiletteService {
         double distance = distanceCalculator.calculate(toilet.getPosition(), currentPosition);
         toilet.setDistance(distance == Double.MAX_VALUE ? null : distance);
         return toilet;
+    }
+
+    /**
+     * Calcule la boîte englobante (bounding box) contenant toutes les toilettes
+     * situées à moins de {@code maxDistance} mètres de la position de référence.
+     *
+     * <p>Cette boîte sert de <strong>pré-filtre SQL</strong> : elle est volontairement
+     * légèrement élargie ({@link #BBOX_MARGIN}) pour ne jamais exclure une toilette
+     * réellement proche ; le filtrage exact par distance Haversine est ensuite appliqué
+     * sur les candidats retenus. Le résultat métier est donc inchangé par rapport à un
+     * {@code findAll()} filtré, mais le volume de lignes chargées est réduit.</p>
+     *
+     * @param currentPosition position de référence, non {@code null}
+     * @param maxDistance    rayon de recherche en mètres
+     * @return la boîte englobante, bornes incluses
+     */
+    private BoundingBox boundingBox(GeoPosition currentPosition, double maxDistance) {
+        double latDegrees = maxDistance / METERS_PER_DEGREE_LATITUDE * BBOX_MARGIN;
+        double cosLatitude = Math.max(Math.cos(Math.toRadians(currentPosition.getLatitude())), 1.0E-6);
+        double lngDegrees = maxDistance / (METERS_PER_DEGREE_LATITUDE * cosLatitude) * BBOX_MARGIN;
+        return new BoundingBox(
+                clamp(currentPosition.getLatitude() - latDegrees, -90.0, 90.0),
+                clamp(currentPosition.getLatitude() + latDegrees, -90.0, 90.0),
+                clamp(currentPosition.getLongitude() - lngDegrees, -180.0, 180.0),
+                clamp(currentPosition.getLongitude() + lngDegrees, -180.0, 180.0));
+    }
+
+    /**
+     * Restreint une valeur à l'intervalle {@code [min, max]}.
+     *
+     * @param value valeur à borner
+     * @param min   borne minimale
+     * @param max   borne maximale
+     * @return la valeur bornée
+     */
+    private double clamp(double value, double min, double max) {
+        return Math.max(min, Math.min(max, value));
+    }
+
+    /**
+     * Boîte englobante définie par ses bornes de latitude et de longitude (degrés).
+     *
+     * @param minLatitude  borne sud
+     * @param maxLatitude  borne nord
+     * @param minLongitude borne ouest
+     * @param maxLongitude borne est
+     */
+    private record BoundingBox(double minLatitude, double maxLatitude,
+                               double minLongitude, double maxLongitude) {
     }
 }

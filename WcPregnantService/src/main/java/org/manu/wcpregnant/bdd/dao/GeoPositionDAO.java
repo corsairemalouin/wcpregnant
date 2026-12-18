@@ -7,7 +7,10 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "localisation")
+@Table(name = "localisation", indexes = {
+        @Index(name = "idx_localisation_latitude", columnList = "latitude"),
+        @Index(name = "idx_localisation_longitude", columnList = "longitude")
+})
 public class GeoPositionDAO {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
