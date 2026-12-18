@@ -1,0 +1,37 @@
+<section class="assistant-card" aria-label="Assistant agentique">
+  <h2>Assistant agentique</h2>
+  <p class="hint">
+    L'agent local (Strata AI, modèle Qwen servi sur votre machine) choisit les
+    outils ci-dessous pour répondre à votre question. Aucune donnée ne quitte le réseau.
+  </p>
+
+  @if (tools.length === 0) {
+    <p class="empty">Aucun outil n'est exposé par le backend pour le moment.</p>
+  } @else {
+    <ul class="tool-list">
+      @for (tool of tools; track tool.function.name) {
+        <li class="tool-item">
+          <code>{{ tool.function.name }}</code>
+          <span>{{ tool.function.description }}</span>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (toilets.length > 0) {
+    <section class="assistant-results" aria-label="Équipements trouvés">
+      <h3>Équipements trouvés ({{ toilets.length }})</h3>
+      <ul>
+        @for (toilet of toilets; track toilet.id ?? $index) {
+          <li>
+            <button type="button" (click)="select(toilet)"
+                    [attr.aria-label]="'Afficher les détails de ' + toilet.libelle">
+              {{ toilet.libelle }}
+            </button>
+            <span class="distance">{{ toilet.distance ?? 'distance inconnue' }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</section>

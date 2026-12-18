@@ -1,0 +1,49 @@
+<section class="create-card" aria-label="Créer une toilette">
+  <h2>Créer une toilette</h2>
+  <p class="hint">Renseignez au moins un libellé. Les coordonnées peuvent être reprises de la position de recherche.</p>
+
+  <form class="create-form" (submit)="create()">
+    <label for="create-libelle">Libellé</label>
+    <input id="create-libelle" name="create-libelle" type="text" required [(ngModel)]="libelle">
+
+    <label for="create-numero">Numéro</label>
+    <input id="create-numero" name="create-numero" type="text" [(ngModel)]="numero">
+
+    <label for="create-voie">Voie</label>
+    <input id="create-voie" name="create-voie" type="text" [(ngModel)]="voie">
+
+    <label for="create-code-postal">Code postal</label>
+    <input id="create-code-postal" name="create-code-postal" type="text" [(ngModel)]="codePostal">
+
+    <label for="create-ville">Ville</label>
+    <input id="create-ville" name="create-ville" type="text" [(ngModel)]="ville">
+
+    <label for="create-pays">Pays</label>
+    <input id="create-pays" name="create-pays" type="text" [(ngModel)]="pays">
+
+    <label for="create-lat">Latitude</label>
+    <input id="create-lat" name="create-lat" type="number" min="-90" max="90" step="0.0001" [(ngModel)]="lat">
+
+    <label for="create-lng">Longitude</label>
+    <input id="create-lng" name="create-lng" type="number" min="-180" max="180" step="0.0001" [(ngModel)]="lng">
+
+    <div class="create-actions">
+      <button type="submit" aria-label="Créer la toilette">Créer</button>
+      <button type="button" class="ghost" (click)="useMyLocation()">Ma position</button>
+    </div>
+  </form>
+
+  @if (created.length > 0) {
+    <section class="created-list" aria-label="Toilettes créées">
+      <h3>Créations de la session ({{ created.length }})</h3>
+      <ul>
+        @for (toilet of created; track toilet.id ?? $index) {
+          <li>
+            <strong>{{ toilet.libelle }}</strong>
+            <small>{{ toilet.position.latitude }}, {{ toilet.position.longitude }}</small>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</section>

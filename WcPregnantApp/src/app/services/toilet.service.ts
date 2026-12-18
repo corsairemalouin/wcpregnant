@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Toilet } from '../models/toilet.model';
+import { Toilet, Graduation } from '../models/toilet.model';
 import { environment } from '../../environments/environment';
 import { AuthService } from './auth.service';
 
@@ -87,5 +87,18 @@ export class ToiletService {
    */
   deleteToilet(id: number): Observable<void> {
     return this.http.delete<void>(`${environment.apiUrl}/${id}`, this.options());
+  }
+
+  /**
+   * Dépose une note après une visite via `PUT /toilets/{id}/grade` (rôle USER).
+   * L'API ajoute la note à l'historique et renvoie la toilette dont la note
+   * affichée est la moyenne de toutes les visites.
+   *
+   * @param id identifiant de la toilette notée
+   * @param graduation notes 0-10 par critère (propreté, accueil, espace)
+   * @returns observable sur la toilette mise à jour
+   */
+  gradeToilet(id: number, graduation: Graduation): Observable<Toilet> {
+    return this.http.put<Toilet>(`${environment.apiUrl}/${id}/grade`, graduation, this.options());
   }
 }

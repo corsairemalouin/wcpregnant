@@ -1,0 +1,47 @@
+﻿units("m")
+
+ground = cyl(1.7, 0.18, segs=72, z0=-0.18)
+  | mat("herbe", color=(0.36,0.66,0.32), roughness=0.95)
+
+# Maman enceinte
+_robe = cone(0.46, 0.26, 0.66, segs=56, z0=0.0)
+  | add(sphere(0.30), at=(0, 0.16, 0.58))
+  | add(cyl(0.22, 0.34, segs=36, z0=0.58))
+robe = _robe | mat("robe", color=(0.95,0.49,0.56), roughness=0.55)
+
+_peau = sphere(0.28, segs=44, at=(0,0,1.12))
+  | add(cyl(0.06, 0.40, segs=20, at=(-0.28,0.02,0.78)))
+  | add(cyl(0.06, 0.40, segs=20, at=(0.28,0.02,0.78)))
+  | add(sphere(0.09, at=(-0.13,0.10,0.07)))
+  | add(sphere(0.09, at=(0.13,0.10,0.07)))
+peau = _peau | mat("peau", color=(0.98,0.80,0.66), roughness=0.5)
+
+_yeux = sphere(0.035, at=(-0.09,0.245,1.16))
+  | add(sphere(0.035, at=(0.09,0.245,1.16)))
+yeux = _yeux | mat("yeux", color=(0.10,0.08,0.08), roughness=0.4)
+
+_cheveux = sphere(0.29, segs=44, at=(0,-0.02,1.16))
+  | cut(box(0.70,0.55,0.55), at=(0,0.28,1.00))
+cheveux = _cheveux | mat("cheveux", color=(0.36,0.23,0.16), roughness=0.7)
+
+# Panonceau urgence (!)
+_bar = box(0.06,0.06,0.18) | move(-0.44,0.05,1.34)
+_dot = sphere(0.05, at=(-0.44,0.05,1.18))
+exclam = _bar | add(_dot) | mat("exclam", color=(0.95,0.45,0.10), roughness=0.4, emissive=(0.45,0.18,0.0))
+
+# Bebe
+_bv = cone(0.16, 0.10, 0.26, segs=32, z0=0.06)
+bebe_vet = _bv | move(1.02,0,0) | mat("body", color=(0.99,0.80,0.25), roughness=0.6)
+_bp = sphere(0.15, segs=36, at=(0,0,0.44))
+  | add(sphere(0.06, at=(-0.14,0,0.30)))
+  | add(sphere(0.06, at=(0.14,0,0.30)))
+bebe_peau = _bp | move(1.02,0,0) | mat("peau2", color=(0.98,0.80,0.66), roughness=0.5)
+
+ballon = icosphere(0.16, subdiv=1, at=(1.42,0,0.16))
+  | mat("ballon", color=(0.96,0.96,0.96), roughness=0.4)
+
+# Smartphone
+_tel = box(0.20, 0.035, 0.40) | move(0.46,0.16,0.72)
+tel = _tel | mat("tel", color=(0.13,0.13,0.16), metallic=0.4, roughness=0.3)
+_ecran = box(0.17, 0.012, 0.35) | move(0.46,0.185,0.72)
+ecran = _ecran | mat("ecran", color=(0.20,0.85,0.75), emissive=(0.20,0.90,0.80), roughness=0.2)

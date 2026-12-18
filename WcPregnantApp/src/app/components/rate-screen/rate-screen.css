@@ -1,0 +1,18 @@
+.rate-card h2 {
+  margin-top: 0;
+}
+
+.hint {
+  color: #666;
+  font-size: 14px;
+}
+
+.rate-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.rate-form input {
+  width: 120px;
+}

@@ -1,0 +1,68 @@
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid var(--secondary-color);
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.menu-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--border-radius);
+  background: var(--secondary-color);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.menu-link:hover {
+  background: var(--primary-color);
+}
+
+.menu-icon {
+  font-size: 16px;
+}
+
+.menu-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.menu-actions .ghost {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.menu-actions .danger {
+  background: #d32f2f;
+}
+
+.settings-panel {
+  margin: 12px 0;
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--secondary-color);
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.settings-panel .switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+}
+
+.settings-panel .switch input {
+  width: auto;
+  margin: 0;
+}

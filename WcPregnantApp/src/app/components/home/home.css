@@ -87,48 +87,12 @@
   border-radius: var(--border-radius);
 }
 
+/* Carte partagée à gauche, écran routé à droite. */
 .layout {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 2fr 1fr;
   gap: 16px;
   margin-top: 16px;
-}
-
-.results {
-  background: white;
-  padding: 16px;
-  border-radius: var(--border-radius);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.toilet-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.toilet-item {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid #eee;
-}
-
-.distance {
-  color: var(--primary-color);
-  font-weight: bold;
-}
-
-.address {
-  color: #555;
-  font-size: 14px;
-  flex: 1;
-}
-
-.danger {
-  background: #d32f2f;
 }
 
 .map-section {
@@ -137,16 +101,41 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.details-card {
+.screen {
   background: white;
-  padding: 16px;
   border-radius: var(--border-radius);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  margin-top: 16px;
+  padding: 16px;
+}
+
+/* Bandeau hero : scène 3D statique générée par Sculta (page d'accueil). */
+.hero-scene {
+  max-width: 520px;
+  margin: 16px auto;
+  text-align: center;
+}
+
+.hero-scene img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: #eef2f7;
+}
+
+.hero-caption {
+  margin-top: 8px;
+  color: #444;
+  font-size: 14px;
 }
 
 @media (max-width: 800px) {
   .layout {
     grid-template-columns: 1fr;
+  }
+
+  .hero-scene {
+    max-width: 100%;
   }
 }

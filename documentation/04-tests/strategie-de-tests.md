@@ -77,9 +77,18 @@
 | `services/auth.service.spec.ts` | Authentification |
 | `services/settings.service.spec.ts` | Configuration |
 | `agent/agent.service.spec.ts` | Socle agentique autonome : `askAgent` (endpoint, payload sans position, réponse émise, erreur HTTP, URL relative) |
+| `components/agent-chat/agent-chat.spec.ts` | Panneau inline de l'assistant : envoi de la question positionnée, construction du fil d'étapes, extraction des équipements de la trace `toolCalls`, erreurs 403/503 |
+| `components/search-screen/search-screen.spec.ts` | Écran « Rechercher » : liste partagée, sélection, suppression (avec et sans identifiant) |
+| `components/create-screen/create-screen.spec.ts` | Écran « Créer » : refus du libellé vide, envoi du formulaire au contrat `position`, coordonnées reprises de la géolocalisation, repli en cas de refus |
+| `components/rate-screen/rate-screen.spec.ts` | Écran « Noter » : `Graduation` (`proprete`/`accueil`/`espace`) envoyée sur `PUT /toilets/{id}/grade`, absence de sélection, absence d'identifiant, sélection depuis la liste déroulante, index hors plage |
+| `components/assistant-screen/assistant-screen.spec.ts` | Écran « Assistant » : lecture du registre `GET /agent/tools`, filtrage des enveloppes mal formées, erreur réseau |
+| `components/menu/menu.spec.ts` | Menu de navigation : panneau de paramètres, mode développeur relayé par `SettingsService`, émission `logout` |
+| `services/search-state.service.ts` → `services/search-state.service.spec.ts` | État partagé de la recherche (10 tests) : départ en mode développeur, géolocalisation, repli sur `environment.defaultPosition`, sélection/mise en avant, résultats de l'agent, suppression via l'API, reset |
 | `agent/agent-chat.component.spec.ts` | Bulle flottante agentique : ouverture/fermeture, envoi de la question, timeline des étapes pendant la réflexion, mini-cartes, émission `selectToilette`, erreurs 403/503, format des distances |
 
-> Suite frontend exécutée par `npm run test` : **105 tests**, tous verts.
+> Suite frontend exécutée par `npm run test` : **123 tests**, tous verts
+> (`npx ng test`, runner Karma/Jasmine sur Edge headless). Le build de production
+> (`npm run build`) compile sans erreur de type.
 
 ---
 

@@ -1,0 +1,39 @@
+<nav class="menu" aria-label="Menu principal">
+  <a class="menu-link" routerLink="/search" aria-label="Rechercher des toilettes à proximité">
+    <span class="menu-icon" aria-hidden="true">🔎</span>
+    <span>Rechercher</span>
+  </a>
+  <a class="menu-link" routerLink="/create" aria-label="Créer une nouvelle toilette">
+    <span class="menu-icon" aria-hidden="true">➕</span>
+    <span>Créer</span>
+  </a>
+  <a class="menu-link" routerLink="/rate" aria-label="Noter une toilette">
+    <span class="menu-icon" aria-hidden="true">⭐</span>
+    <span>Noter</span>
+  </a>
+  <a class="menu-link" routerLink="/assistant" aria-label="Assistant agentique">
+    <span class="menu-icon" aria-hidden="true">🤖</span>
+    <span>Assistant</span>
+  </a>
+
+  <div class="menu-actions">
+    <button type="button" class="ghost" (click)="toggleSettings()" aria-label="Ouvrir les paramètres">
+      ⚙️ Paramètres
+    </button>
+    <button type="button" class="danger" (click)="logout.emit()" aria-label="Terminer la session">
+      Déconnexion
+    </button>
+  </div>
+</nav>
+
+@if (settingsOpen) {
+  <div class="settings-panel" role="dialog" aria-label="Paramètres">
+    <h2>Paramètres</h2>
+    <label class="switch">
+      <input type="checkbox" [checked]="developerMode" (change)="toggleDeveloperMode()"
+             aria-label="Activer la saisie manuelle des coordonnées" />
+      Saisie manuelle des coordonnées (mode développeur)
+    </label>
+    <button type="button" class="ghost" (click)="closeSettings()">Fermer</button>
+  </div>
+}

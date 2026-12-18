@@ -1,0 +1,50 @@
+.assistant-card h2 {
+  margin-top: 0;
+}
+
+.hint,
+.empty {
+  color: #666;
+  font-size: 14px;
+}
+
+.tool-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tool-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.tool-item code {
+  background: #f2f8ff;
+  border: 1px solid var(--secondary-color);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 13px;
+}
+
+.assistant-results ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.assistant-results li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.distance {
+  color: var(--primary-color);
+  font-weight: bold;
+}

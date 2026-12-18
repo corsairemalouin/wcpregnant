@@ -1,0 +1,31 @@
+<section class="rate-card" aria-label="Noter une toilette">
+  <h2>Noter une toilette</h2>
+
+  @if (toilets.length === 0) {
+    <p class="hint">Aucune toilette référencée : créez-en une ou lancez une recherche.</p>
+  } @else {
+    <label for="rate-picker">Toilette à noter</label>
+    <select id="rate-picker" name="rate-picker" (change)="pick($event)">
+      @for (toilet of toilets; track toilet.id ?? $index) {
+        <option value="{{ $index }}">{{ toilet.libelle }}</option>
+      }
+    </select>
+
+    <form class="rate-form" (submit)="gradeSelected()">
+      <label for="rate-proprete">Propreté (0-10)</label>
+      <input id="rate-proprete" name="rate-proprete" type="number" min="0" max="10" [(ngModel)]="proprete">
+
+      <label for="rate-accueil">Accueil (0-10)</label>
+      <input id="rate-accueil" name="rate-accueil" type="number" min="0" max="10" [(ngModel)]="accueil">
+
+      <label for="rate-espace">Espace (0-10)</label>
+      <input id="rate-espace" name="rate-espace" type="number" min="0" max="10" [(ngModel)]="espace">
+
+      <button type="submit" aria-label="Enregistrer la notation">Noter</button>
+    </form>
+
+    @if (selected) {
+      <wc-toilet-details [toilet]="selected"></wc-toilet-details>
+    }
+  }
+</section>

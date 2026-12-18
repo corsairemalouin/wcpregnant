@@ -69,6 +69,33 @@ Les champs de latitude/longitude n'apparaissent qu'en **mode développeur**, act
 | Par défaut | masqués | géolocalisation du navigateur, repli sur `environment.defaultPosition` |
 | Développeur | visibles | saisie manuelle (utile pour debugger un point précis) |
 
+## Navigation par routes et état partagé
+
+Le menu affiché après la connexion pilote quatre écrans **chargés à la demande**
+(`loadComponent`), chacun protégé par le garde fonctionnel `authGuard` :
+
+| Route | Écran | Rôle |
+|---|---|---|
+| `/` (racine) | `HomeComponent` | coquille : connexion, barre d'outils, carte Leaflet, assistant, `<router-outlet />` |
+| `/search` | `SearchScreenComponent` | liste des équipements autour du point de recherche + fiche détail |
+| `/create` | `CreateScreenComponent` | formulaire d'ajout d'un équipement |
+| `/rate` | `RateScreenComponent` | dépôt d'une note `Graduation` (`proprete`, `accueil`, `espace`, 0-10) |
+| `/assistant` | `AssistantScreenComponent` | registre des outils agentiques exposés par `GET /agent/tools` |
+
+| Fichier | Contenu |
+|---|---|
+| `src/app/app.routes.ts` | déclaration des routes du menu, toutes `canActivate: [authGuard]` |
+| `src/app/wcpregnant.config.ts` | `provideHttpClient()` + `provideRouter(routes)` |
+| `src/app/guards/auth.guard.ts` | garde fonctionnel : `inject(AuthService).isAuthenticated()` |
+| `src/app/components/menu/menu.ts` | liens `RouterLink` vers les quatre écrans, panneau de paramètres, déconnexion |
+| `src/app/services/search-state.service.ts` | **source unique** de la position de recherche, de la liste, de la sélection, de la mise en avant, de la notification et de l'erreur |
+
+Aucun écran ne duplique les données : `HomeComponent` expose la position via les
+getters/setters `lat` / `lng` qui écrivent dans `SearchStateService`, et chaque écran
+lit la même liste. Le modèle `Toilet` du frontend suit le contrat OpenAPI : la
+position est un objet `position: { latitude, longitude }` (et non `lat`/`lng`) et la
+note est une `Graduation`, jamais un champ `Grade`.
+
 ## Assistant agentique (Tool Calling)
 
 Le panneau **Assistant agentique** (bouton en haut de la page après la connexion) permet de poser

@@ -1,0 +1,38 @@
+.results {
+  margin: 0;
+}
+
+.empty {
+  color: #666;
+  font-size: 14px;
+}
+
+.toilet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toilet-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.distance {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.address {
+  color: #555;
+  font-size: 14px;
+  flex: 1;
+}
+
+.danger {
+  background: #d32f2f;
+}

@@ -1,114 +1,64 @@
 <main class="home-container">
   <h1>WC Pregnant — toilettes publiques accessibles</h1>
 
+    <section class="hero-scene" aria-label="Illustration 3D de la page d'accueil">
+      <img src="/hero-scene.png"
+           alt="Scène 3D au style dessin animé : une femme enceinte saisie par une envie soudaine d'aller aux toilettes, après que son bébé a gentiment joué au foot, sauvée par l'application sur son smartphone.">
+      <p class="hero-caption">
+        Son bébé joue au foot&hellip; et soudain, une envie ! Localisez la toilette la plus
+        proche grâce à l'application.
+      </p>
+    </section>
   @if (!loggedIn) {
     <section class="login-card" aria-label="Connexion">
       <h2>Connexion</h2>
-      <p class="hint">Comptes de démonstration : <code>manu / manu</code> ou <code>admin / admin</code></p>
-
-      <label for="username">Utilisateur</label>
-      <input id="username" name="username" type="text" [(ngModel)]="username" aria-label="Utilisateur">
-
+      <p class="hint">Identifiez-vous pour interroger l'API et l'assistant agentique.</p>
+      <label for="username">Identifiant</label>
+      <input id="username" name="username" type="text" [(ngModel)]="username" autocomplete="username">
       <label for="password">Mot de passe</label>
-      <input id="password" name="password" type="password" [(ngModel)]="password" aria-label="Mot de passe">
-
-      <button type="button" (click)="login()" aria-label="Se connecter">Se connecter</button>
+      <input id="password" name="password" type="password" [(ngModel)]="password" autocomplete="current-password">
+      <button type="button" (click)="login()">Se connecter</button>
     </section>
   } @else {
-    <section class="toolbar" aria-label="Recherche">
-      <span class="position-chip" aria-live="polite">
-        <strong>Position de recherche</strong>
-        <span>{{ searchPosition.latitude }}, {{ searchPosition.longitude }}</span>
-        <small>{{ positionSource === 'geolocation' ? '(ma position)' : '(position de référence)' }}</small>
-      </span>
+    <wc-menu (logout)="logout()"></wc-menu>
 
+    <section class="toolbar" aria-label="Barre de recherche">
+      <div class="position-chip">
+        <strong>Point de recherche</strong>
+        <small>
+          {{ lat.toFixed(4) }}, {{ lng.toFixed(4) }}
+          · {{ positionSource === 'geolocation' ? 'géolocalisation' : 'position de référence' }}
+        </small>
+      </div>
+      <button type="button" (click)="useMyLocation()">Ma position</button>
       @if (developerMode) {
         <label for="lat">Latitude</label>
-        <input id="lat" name="lat" type="number" min="-90" max="90" [(ngModel)]="lat" aria-label="Latitude">
-
+        <input id="lat" name="lat" type="number" min="-90" max="90" step="0.0001" [(ngModel)]="lat">
         <label for="lng">Longitude</label>
-        <input id="lng" name="lng" type="number" min="-180" max="180" [(ngModel)]="lng" aria-label="Longitude">
+        <input id="lng" name="lng" type="number" min="-180" max="180" step="0.0001" [(ngModel)]="lng">
       }
-
-      <button type="button" (click)="loadNearest()" aria-label="Rechercher les toilettes à proximité">Rechercher</button>
-      <button type="button" (click)="useMyLocation()" aria-label="Utiliser ma position">Ma position</button>
-      <button type="button" (click)="loadAll()" aria-label="Afficher toutes les toilettes">Toutes</button>
-      <button type="button" class="ghost" (click)="settingsOpen ? closeSettings() : openSettings()" aria-label="Ouvrir les paramètres">⚙️ Paramètres</button>
-      <button type="button" class="ghost" (click)="logout()" aria-label="Se déconnecter">Déconnexion</button>
+      <button type="button" (click)="loadNearest()">Rechercher</button>
+      <button type="button" class="ghost" (click)="loadAll()">Toutes</button>
+      <button type="button" class="ghost" (click)="logout()">Déconnexion</button>
     </section>
-
-    @if (settingsOpen) {
-      <section class="settings-panel" aria-label="Paramètres">
-        <h2>Paramètres</h2>
-
-        <label class="switch" for="developer-mode">
-          <input type="checkbox" id="developer-mode" [checked]="developerMode" (change)="toggleDeveloperMode()" aria-label="Activer le mode développeur">
-          Mode développeur — saisir manuellement latitude et longitude
-        </label>
-
-        <p class="hint">
-          Par défaut, la recherche part de votre position géolocalisée. Le mode développeur
-          est réservé au débogage : il affiche les champs de coordonnées et mémorise le choix.
-        </p>
-
-        <button type="button" class="ghost" (click)="closeSettings()" aria-label="Fermer les paramètres">Fermer</button>
-      </section>
-    }
-
-    <wc-agent-chat [position]="searchPosition"
-                   (results)="onAgentResults($event)"
-                   (toiletSelected)="selectFromAgent($event)"></wc-agent-chat>
-
-    <wc-agent-chat-fab [position]="searchPosition"
-                       (selectToilette)="selectFromAgent($event)"></wc-agent-chat-fab>
 
     @if (notice) {
       <p class="notice" role="status">{{ notice }}</p>
     }
-
     @if (error) {
       <p class="error" role="alert">{{ error }}</p>
     }
 
+    <wc-agent-chat [position]="searchPosition" (results)="onAgentResults($event)" (toiletSelected)="selectFromAgent($event)"></wc-agent-chat>
+    <wc-agent-chat-fab [position]="searchPosition" (selectToilette)="selectFromAgent($event)"></wc-agent-chat-fab>
+
     <div class="layout">
-      <section class="results" aria-label="Résultats">
-        <h2>Résultats ({{ toilets.length }})</h2>
-
-        @if (toilets.length === 0) {
-          <p>Aucune toilette trouvée.</p>
-        } @else {
-          <ul class="toilet-list">
-            @for (toilet of toilets; track toilet.id ?? $index) {
-              <li class="toilet-item">
-                <button type="button" (click)="select(toilet)" [attr.aria-label]="'Afficher les détails de ' + toilet.libelle">
-                  {{ toilet.libelle }}
-                </button>
-                <span class="distance">{{ toilet.distance ?? 0 }} km</span>
-                <span class="address">
-                  {{ toilet.adress.numero }} {{ toilet.adress.voie }},
-                  {{ toilet.adress.codePostal }} {{ toilet.adress.ville }}
-                </span>
-                <button type="button" class="danger" (click)="remove(toilet)" [attr.aria-label]="'Supprimer ' + toilet.libelle">
-                  Supprimer
-                </button>
-              </li>
-            }
-          </ul>
-        }
-      </section>
-
       <section class="map-section" aria-label="Carte des toilettes">
         <wc-map #agentMap [toilets]="toilets" [origin]="searchPosition" [highlight]="agentHighlight"></wc-map>
       </section>
+      <section class="screen">
+        <router-outlet />
+      </section>
     </div>
-
-    @if (selectedToilet) {
-      <wc-toilet-details [toilet]="selectedToilet"></wc-toilet-details>
-    }
-
-    <section class="form-container">
-      <h2>Ajouter une toilette</h2>
-      <wc-toilet-form (created)="onCreated($event)" [location]="searchPosition"></wc-toilet-form>
-    </section>
   }
 </main>

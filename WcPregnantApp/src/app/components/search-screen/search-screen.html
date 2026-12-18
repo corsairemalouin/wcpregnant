@@ -1,0 +1,33 @@
+<section class="results" aria-label="Résultats de recherche">
+  <h2>Résultats ({{ toilets.length }})</h2>
+
+  @if (toilets.length === 0) {
+    <p class="empty">Aucune toilette trouvée autour du point de recherche.</p>
+  } @else {
+    <ul class="toilet-list">
+      @for (toilet of toilets; track toilet.id ?? $index) {
+        <li class="toilet-item">
+          <button type="button" (click)="select(toilet)"
+                  [attr.aria-label]="'Afficher les détails de ' + toilet.libelle">
+            {{ toilet.libelle }}
+          </button>
+          <span class="distance">{{ toilet.distance ?? 'distance inconnue' }}</span>
+          @if (toilet.adress) {
+            <span class="address">
+              {{ toilet.adress.numero }} {{ toilet.adress.voie }},
+              {{ toilet.adress.codePostal }} {{ toilet.adress.ville }}
+            </span>
+          }
+          <button type="button" class="danger" (click)="remove(toilet)"
+                  [attr.aria-label]="'Supprimer ' + toilet.libelle">
+            Supprimer
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</section>
+
+@if (selected) {
+  <wc-toilet-details [toilet]="selected"></wc-toilet-details>
+}
